@@ -1,0 +1,199 @@
+:root {
+  --prim1: #222831;
+  --prim2: #31363F;
+  --prim3: #76ABAE;
+  --prim4: #EEEEEE;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+.main {
+  width: 100%;
+  height: 100%;
+  background-color: var(--prim1);
+}
+.main .allElem {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  padding: 2rem;
+}
+.main .allElem .all-feature {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.main .allElem .all-feature .elem {
+  width: 17rem;
+  height: 16rem;
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.25s ease-in-out;
+  box-shadow: 0 5px 20px var(--prim3);
+}
+.main .allElem .all-feature .elem:hover {
+  transform: scale(1.04);
+}
+.main .allElem .all-feature .elem:active {
+  transform: scale(0.95);
+}
+.main .allElem .all-feature .elem img {
+  height: 100%;
+  width: 100%;
+  -o-object-fit: over;
+     object-fit: over;
+  border-radius: 10px;
+}
+.main .allElem .all-feature .elem h2 {
+  position: absolute;
+  bottom: 4%;
+  font-weight: 500;
+  font-size: 1.4rem;
+  right: 5%;
+  color: var(--prim4);
+  text-align: right;
+}
+.main .fullElem {
+  height: 100%;
+  width: 100%;
+  padding: 2rem;
+  font-size: 2rem;
+  display: none;
+  position: absolute;
+  background-color: var(--prim2);
+  color: var(--prim4);
+}
+.main .fullElem .back {
+  position: absolute;
+  right: 5%;
+  background-color: var(--prim3);
+  border-radius: 8px;
+  border: none;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.25s ease-in-out;
+}
+.main .fullElem .back:hover {
+  transform: scale(1.07);
+}
+.main .fullElem h2 {
+  margin-bottom: 3rem;
+  text-align: center;
+}
+.main .fullElem .add-task {
+  display: flex;
+  gap: 1rem;
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+}
+.main .fullElem .add-task input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+}
+.main .fullElem .add-task button {
+  background-color: var(--prim3, #4f46e5);
+  border: none;
+  border-radius: 8px;
+  padding: 0 1.2rem;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.main .fullElem .add-task button:hover {
+  background-color: rgb(100.2701421801, 92.3578199052, 232.1421800948);
+  transform: translateY(-2px);
+}
+.main .fullElem .add-task button:active {
+  transform: scale(0.95);
+}
+.main .fullElem .filters {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+.main .fullElem .filters .filter {
+  background-color: #1f1f1f;
+  border: none;
+  border-radius: 20px;
+  padding: 0.4rem 1rem;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.main .fullElem .filters .filter:hover {
+  background-color: #2a2a2a;
+}
+.main .fullElem .filters .filter.active {
+  background-color: var(--prim3, #4f46e5);
+}
+.main .fullElem .task-list {
+  max-width: 600px;
+  margin: 0 auto;
+  list-style: none;
+  padding: 0;
+}
+.main .fullElem .task-list .task {
+  background-color: #1a1a1a;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.main .fullElem .task-list .task:hover {
+  transform: translateY(-2px);
+  background-color: #222;
+}
+.main .fullElem .task-list .task.completed .task-text {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+.main .fullElem .task-list .task .task-text {
+  font-size: 1rem;
+}
+.main .fullElem .task-list .task .task-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.main .fullElem .task-list .task .task-actions button {
+  border: none;
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  color: #fff;
+  transition: transform 0.2s ease;
+}
+.main .fullElem .task-list .task .task-actions button:hover {
+  transform: scale(1.1);
+}
+.main .fullElem .task-list .task .task-actions button.complete {
+  background-color: #22c55e;
+}
+.main .fullElem .task-list .task .task-actions button.delete {
+  background-color: #ef4444;
+}
+.main .fullElem .empty-message {
+  text-align: center;
+  margin-top: 2rem;
+  opacity: 0.6;
+  display: none;
+}/*# sourceMappingURL=style.css.map */
