@@ -5,9 +5,10 @@
   --prim4: #EEEEEE;
 }
 
+/* RESET */
 * {
-  padding: 0;
   margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -15,185 +16,263 @@ html,
 body {
   width: 100%;
   height: 100%;
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--prim1);
+  color: var(--prim4);
 }
 
+/* MAIN */
 .main {
   width: 100%;
   height: 100%;
-  background-color: var(--prim1);
+  position: relative;
 }
-.main .allElem {
-  height: 100%;
+
+/* ================= HOME FEATURE GRID ================= */
+.allElem {
   width: 100%;
-  position: absolute;
+  height: 100%;
   padding: 2rem;
+  position: absolute;
 }
-.main .allElem .all-feature {
+.allElem .all-feature {
   display: flex;
-  align-items: center;
   gap: 1.5rem;
+  align-items: center;
 }
-.main .allElem .all-feature .elem {
+.allElem .all-feature .elem {
   width: 17rem;
   height: 16rem;
-  border-radius: 10px;
+  border-radius: 14px;
   position: relative;
   cursor: pointer;
-  transition: transform 0.25s ease-in-out;
-  box-shadow: 0 5px 20px var(--prim3);
+  background: rgba(255, 255, 255, 0.04);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.main .allElem .all-feature .elem:hover {
-  transform: scale(1.04);
+.allElem .all-feature .elem:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
-.main .allElem .all-feature .elem:active {
-  transform: scale(0.95);
+.allElem .all-feature .elem:active {
+  transform: scale(0.96);
 }
-.main .allElem .all-feature .elem img {
-  height: 100%;
+.allElem .all-feature .elem img {
   width: 100%;
-  -o-object-fit: over;
-     object-fit: over;
-  border-radius: 10px;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 14px;
 }
-.main .allElem .all-feature .elem h2 {
+.allElem .all-feature .elem h2 {
   position: absolute;
-  bottom: 4%;
-  font-weight: 500;
+  bottom: 8%;
+  right: 6%;
   font-size: 1.4rem;
-  right: 5%;
-  color: var(--prim4);
+  font-weight: 600;
   text-align: right;
+  color: var(--prim4);
 }
-.main .fullElem {
-  height: 100%;
-  width: 100%;
-  padding: 2rem;
-  font-size: 2rem;
-  display: none;
+
+/* ================= FULL PAGE COMMON ================= */
+.fullElem {
   position: absolute;
+  inset: 0;
+  padding: 2.5rem;
+  display: none;
   background-color: var(--prim2);
   color: var(--prim4);
+  animation: fadeIn 0.4s ease forwards;
 }
-.main .fullElem .back {
-  position: absolute;
-  right: 5%;
-  background-color: var(--prim3);
-  border-radius: 8px;
-  border: none;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
-  cursor: pointer;
-  transition: transform 0.25s ease-in-out;
-}
-.main .fullElem .back:hover {
-  transform: scale(1.07);
-}
-.main .fullElem h2 {
-  margin-bottom: 3rem;
+.fullElem h2 {
   text-align: center;
+  margin-bottom: 3rem;
+  font-size: 2.2rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
 }
-.main .fullElem .add-task {
+.fullElem .back {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  padding: 0.45rem 1rem;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--prim4);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.fullElem .back:hover {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ================= TODO LIST PAGE ================= */
+.todo-list-fullpage h2 {
+  margin-bottom: 4rem;
+}
+.todo-list-fullpage .add-task {
+  max-width: 650px;
+  margin: 0 auto 2rem;
   display: flex;
   gap: 1rem;
-  max-width: 600px;
-  margin: 0 auto 1.5rem;
+  padding: 0.6rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
 }
-.main .fullElem .add-task input {
+.todo-list-fullpage .add-task input {
   flex: 1;
-  padding: 0.7rem 1rem;
-  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
   border: none;
   outline: none;
+  background: transparent;
+  color: var(--prim4);
   font-size: 1rem;
 }
-.main .fullElem .add-task button {
-  background-color: var(--prim3, #4f46e5);
+.todo-list-fullpage .add-task button {
+  padding: 0 1.5rem;
+  border-radius: 10px;
   border: none;
-  border-radius: 8px;
-  padding: 0 1.2rem;
-  color: #fff;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  background: linear-gradient(135deg, #76ABAE, #5f9ea0);
+  color: #000;
+  font-weight: 600;
+  transition: transform 0.25s ease;
 }
-.main .fullElem .add-task button:hover {
-  background-color: rgb(100.2701421801, 92.3578199052, 232.1421800948);
+.todo-list-fullpage .add-task button:hover {
   transform: translateY(-2px);
 }
-.main .fullElem .add-task button:active {
-  transform: scale(0.95);
-}
-.main .fullElem .filters {
+.todo-list-fullpage .filters {
   display: flex;
   justify-content: center;
-  gap: 0.8rem;
-  margin-bottom: 2rem;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
 }
-.main .fullElem .filters .filter {
-  background-color: #1f1f1f;
+.todo-list-fullpage .filters .filter {
+  padding: 0.45rem 1.3rem;
+  border-radius: 999px;
   border: none;
-  border-radius: 20px;
-  padding: 0.4rem 1rem;
-  color: #fff;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--prim4);
+  transition: all 0.25s ease;
 }
-.main .fullElem .filters .filter:hover {
-  background-color: #2a2a2a;
+.todo-list-fullpage .filters .filter.active {
+  background: linear-gradient(135deg, #76ABAE, #5f9ea0);
+  color: #000;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(118, 171, 174, 0.4);
 }
-.main .fullElem .filters .filter.active {
-  background-color: var(--prim3, #4f46e5);
-}
-.main .fullElem .task-list {
-  max-width: 600px;
+.todo-list-fullpage .task-list {
+  max-width: 650px;
   margin: 0 auto;
   list-style: none;
-  padding: 0;
 }
-.main .fullElem .task-list .task {
-  background-color: #1a1a1a;
-  border-radius: 10px;
-  padding: 0.8rem 1rem;
-  margin-bottom: 0.8rem;
+.todo-list-fullpage .task-list .task {
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+  border-radius: 14px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.main .fullElem .task-list .task:hover {
-  transform: translateY(-2px);
-  background-color: #222;
+.todo-list-fullpage .task-list .task:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
 }
-.main .fullElem .task-list .task.completed .task-text {
+.todo-list-fullpage .task-list .task.completed .task-text {
   text-decoration: line-through;
   opacity: 0.6;
 }
-.main .fullElem .task-list .task .task-text {
-  font-size: 1rem;
-}
-.main .fullElem .task-list .task .task-actions {
-  display: flex;
-  gap: 0.5rem;
-}
-.main .fullElem .task-list .task .task-actions button {
+.todo-list-fullpage .task-list .task .task-actions button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
   border: none;
-  border-radius: 6px;
-  padding: 0.3rem 0.6rem;
   cursor: pointer;
   color: #fff;
   transition: transform 0.2s ease;
 }
-.main .fullElem .task-list .task .task-actions button:hover {
-  transform: scale(1.1);
+.todo-list-fullpage .task-list .task .task-actions button:hover {
+  transform: scale(1.15);
 }
-.main .fullElem .task-list .task .task-actions button.complete {
-  background-color: #22c55e;
+.todo-list-fullpage .task-list .task .task-actions button.complete {
+  background: #22c55e;
 }
-.main .fullElem .task-list .task .task-actions button.delete {
-  background-color: #ef4444;
+.todo-list-fullpage .task-list .task .task-actions button.delete {
+  background: #ef4444;
 }
-.main .fullElem .empty-message {
+.todo-list-fullpage .empty-message {
+  margin-top: 3rem;
   text-align: center;
-  margin-top: 2rem;
   opacity: 0.6;
-  display: none;
+}
+
+/* ================= MOTIVATION PAGE ================= */
+.motivation-fullpage .box1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  height: 100%;
+  width: 100%;
+}
+.motivation-fullpage .box1 .quote-box {
+  max-width: 720px;
+  padding: 2.6rem 3rem;
+  border-radius: 18px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+.motivation-fullpage .box1 .quote-box .quote {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+.motivation-fullpage .box1 .quote-box .author {
+  font-size: 1rem;
+  opacity: 0.75;
+}
+.motivation-fullpage .box1 .new-quote {
+  padding: 0.8rem 2.2rem;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #76ABAE, #5f9ea0);
+  color: #000;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(118, 171, 174, 0.45);
+  transition: transform 0.25s ease;
+}
+.motivation-fullpage .box1 .new-quote:hover {
+  transform: translateY(-3px);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }/*# sourceMappingURL=style.css.map */
