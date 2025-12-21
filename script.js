@@ -39,7 +39,7 @@ const taskList = document.querySelector('#taskList');
 const emptyMessage = document.querySelector('.empty-message');
 const filters = document.querySelectorAll('.filter');
 const newQuoteBtn = document.querySelector('.new-quote');
-// let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
 
 function openFeatures() {
     const allElem = document.querySelectorAll('.elem');
@@ -155,21 +155,145 @@ filters.forEach((btn) => {
     })
 })
 
-// function saveTasks() {
-//     localStorage.setItem("tasks", JSON.stringify(tasks));
-// }
-
 async function getMotivation() {
     const quote = document.querySelector('.quote');
     const author = document.querySelector('.author');
     // const quoteBox = document.querySelector('.quote-box');
 
-    const randomIdx = Math.floor(Math.random()*motivationalQuotes.length);
+    const randomIdx = Math.floor(Math.random() * motivationalQuotes.length);
     const randomQuote = motivationalQuotes[randomIdx];
     const Title = randomQuote.text;
     const Author = randomQuote.author;
 
     quote.innerHTML = Title;
-    author.innerHTML = Author;    
+    author.innerHTML = Author;
 }
-newQuoteBtn.addEventListener('click',getMotivation);
+newQuoteBtn.addEventListener('click', getMotivation);
+
+
+// pomodoro js
+
+const timeEl = document.querySelector('.time');
+const modeEl = document.querySelector('.mode');
+const startBtn = document.querySelector('.start');
+const pauseBtn = document.querySelector('.pause');
+const resetBtn = document.querySelector('.reset');
+const modeBtn = document.querySelectorAll('.mode-btn');
+
+const pomodoroTime = 25 * 60;
+const shortBreakTime = 5 * 60;
+const longBreakTime = 15 * 60;
+
+let currentTime = pomodoroTime;
+let timerInterval = null;
+let currentMode = "pomodoro";
+
+modeEl.textContent = "Focus";
+
+function updateDisplay() {
+    const minutes = Math.floor(currentTime / 60);
+    const seconds = currentTime % 60;
+    timeEl.textContent = `${minutes}:${String(seconds).padStart(2, '0')}`;
+}
+updateDisplay();
+
+/* START */
+startBtn.addEventListener("click", () => {
+    if (timerInterval) return;
+
+    timerInterval = setInterval(() => {
+        currentTime--;
+        updateDisplay();
+
+        if (currentTime <= 0) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+
+            if (currentMode === "pomodoro") {
+                switchMode("short");
+            }
+            else {
+                switchMode("pomodoro");
+            }
+        }
+    }, 1000);
+});
+
+/* PAUSE */
+pauseBtn.addEventListener("click", () => {
+    if (!timerInterval) return;
+    clearInterval(timerInterval);
+    timerInterval = null;
+});
+
+/* RESET */
+resetBtn.addEventListener("click", () => {
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    if (currentMode === "pomodoro") currentTime = pomodoroTime;
+    else if (currentMode === "short") currentTime = shortBreakTime;
+    else if (currentMode === "long") currentTime = longBreakTime;
+
+    updateDisplay();
+});
+
+/* MODES */
+modeBtn.forEach((btn) => {
+    btn.addEventListener("click", () => {
+
+        switchMode(btn.dataset.mode);
+
+        modeBtn.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        clearInterval(timerInterval);
+        timerInterval = null;
+
+        currentMode = btn.dataset.mode;
+
+        if (currentMode === "pomodoro") {
+            currentTime = pomodoroTime;
+            modeEl.textContent = "Focus";
+        }
+        else if (currentMode === "short") {
+            currentTime = shortBreakTime;
+            modeEl.textContent = "Short Break";
+        }
+        else if (currentMode === "long") {
+            currentTime = longBreakTime;
+            modeEl.textContent = "Long Break";
+        }
+
+        updateDisplay();
+    });
+});
+
+function switchMode(nextMode) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+
+    currentMode = nextMode;
+
+    if (nextMode === "pomodoro") {
+        currentTime = pomodoroTime;
+        modeEl.textContent = "Focus";
+    }
+    else if (nextMode === "short") {
+        currentTime = shortBreakTime;
+        modeEl.textContent = "Short Break";
+    }
+    else if (nextMode === "long") {
+        currentTime = longBreakTime;
+        modeEl.textContent = "Long Break";
+    }
+
+    modeBtn.forEach(b => b.classList.remove("active"));
+    document
+        .querySelector(`.mode-btn[data-mode="${nextMode}"]`)
+        .classList.add("active");
+
+    updateDisplay();
+}
+
+
