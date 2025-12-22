@@ -35,14 +35,84 @@ body {
   padding: 2rem;
   position: absolute;
 }
+.allElem header {
+  width: 100%;
+  padding: 1.5rem 3.5rem;
+  border-radius: 18px;
+  margin-bottom: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(14px);
+          backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+  /* ================= LEFT SIDE ================= */
+  /* ================= RIGHT SIDE ================= */
+}
+.allElem header .header1 {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+.allElem header .header1 h2 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  opacity: 0.75;
+  letter-spacing: 0.4px;
+}
+.allElem header .header1 h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+.allElem header .header1 h4 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.allElem header .header2 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  text-align: right;
+}
+.allElem header .header2 h2 {
+  font-size: 2.7rem;
+  font-weight: 600;
+}
+.allElem header .header2 h4 {
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.75;
+  margin-bottom: 0.4rem;
+}
+.allElem header .header2 h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.allElem header .header2 h3.precipitation {
+  color: #60a5fa;
+}
+.allElem header .header2 h3.humidity {
+  color: #34d399;
+}
+.allElem header .header2 h3.wind {
+  color: #fbbf24;
+}
 .allElem .all-feature {
   display: flex;
   gap: 1.5rem;
   align-items: center;
+  justify-content: space-around;
 }
 .allElem .all-feature .elem {
   width: 17rem;
-  height: 16rem;
+  height: 19rem;
   border-radius: 14px;
   position: relative;
   cursor: pointer;
